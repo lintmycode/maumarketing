@@ -19,7 +19,7 @@ Astro static site (PT default, EN under `/en/`). A NÍTIDA Digital brand.
   GA4 (`GA_ID` in `site.ts`) is loaded by `ConsentBanner.astro` only after consent and only in production builds
   (never in `astro dev`). Choice stored in localStorage `mau-consent`; footer "Cookies" reopens the banner. Keys `consent.*`.
   If tracking changes, update the privacy page (`privacy.s2/s6/s7`).
-- Old URLs are redirected in `astro.config.mjs` (old services, Como funciona, Sobre) — add a redirect when renaming a page.
+- Old URLs are redirected in `astro.config.mjs` (old services, Como funciona, Sobre) — add a redirect when renaming a page. A static build can only emit a stub page for those (meta refresh + `noindex`), which Search Console lists as "Excluded by noindex", so the same list also lives as real 301s in the jaws vhost (sys `jaws/config/maumarketing/nginx-maumarketing`, 2026-12-07; changing it needs sudo on jaws). Keep both lists in step.
 - Styles (dark, SCSS only): tokens + mixins in `src/styles/_tokens.scss` (use `@use '../styles/tokens' as *;` in component `<style lang="scss">`; also exposed as `--lime`, `--paper`… CSS vars); base, Pico overrides, `.btn` / `.chev` in `src/styles/global.scss`. Pico paints text inside links lime and styles `<article>` — components set explicit colours.
 - Site constants (`EMAIL`, `bookingUrl(lang)`, `paths`) in `src/data/site.ts`; "Marcar chamada" goes to `/contacto#falar` (no booking tool, decided 2026-10-11).
 - Share image: `design/og/og.html` rendered to `public/og.png` (1200x630) with headless Chrome `--screenshot`.
